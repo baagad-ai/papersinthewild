@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -16,19 +16,14 @@ import { cn } from "@/lib/utils";
  * lost.
  */
 export function ChapterProgress({ className }: { className?: string }) {
-  const nodeRef = useRef<HTMLElement | null>(null);
-  const [found, setFound] = useState(false);
+  const [article, setArticle] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const article = document.querySelector("article");
-    if (article) {
-      nodeRef.current = article;
-      setFound(true);
-    }
+    setArticle(document.querySelector("article"));
   }, []);
 
-  // Rebuild the ref object once the article is found so useScroll re-reads it.
-  const targetRef = useMemo(() => ({ current: nodeRef.current }), [found]);
+  // New ref object only when the article element changes, so useScroll re-reads it.
+  const targetRef = useMemo(() => ({ current: article }), [article]);
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ["start start", "end end"],
