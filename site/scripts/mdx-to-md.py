@@ -114,6 +114,9 @@ def convert(src: str, meta: dict) -> str:
 
     # ---- storytelling components (2026-08-13)
     src = re.sub(r"<DropCap>(.*?)</DropCap>", lambda m: m.group(1), src, flags=re.S)
+    src = re.sub(r"<Num>(.*?)</Num>", lambda m: m.group(1), src, flags=re.S)
+    src = re.sub(r'<Cite href="([^"]+)">(.*?)</Cite>', lambda m: f"[{m.group(2)}]({m.group(1)})", src, flags=re.S)
+    src = re.sub(r"<PullQuote>\s*\n?(.*?)\n?\s*</PullQuote>", lambda m: "> " + "\n> ".join(m.group(1).strip().splitlines()) + "\n", src, flags=re.S)
     src = src.replace("<InkRule />", "---")
     src = re.sub(
         r'<PromptBlock label="([^"]+)"(?: tone="[^"]+")?>\s*\n(.*?)\n</PromptBlock>',
@@ -377,7 +380,7 @@ def main():
     mdx = (SITE / "content" / "episodes" / f"{slug}.mdx").read_text()
     out = convert(mdx, meta)
 
-    leftover = re.findall(r"<(?:DropCap|InkRule|PromptBlock|AgentLine|BigStat|Translation|ReceiptTable|Scene|Callout|StepChart|SpreadRing|QuoteFaceoff|DeltaTable|ProportionBar|Sparkline|Reveal|ChartExplorer|ChatReplay|TallyBoard|PlotChart|MomentCard|TryIt|DrawerTrap|ModelExplorer|StickyStep|Timeline|ChapterProgress|CastBoard|AgentInspector|ChronicleTimeline|EventFeed|IncidentCard|BakeoffBoard|RelationshipMap|MemoryBook)[^>]*>", out)
+    leftover = re.findall(r"</?(?:DropCap|Num|Cite|PullQuote|InkRule|PromptBlock|AgentLine|BigStat|Translation|ReceiptTable|Scene|Callout|StepChart|SpreadRing|QuoteFaceoff|DeltaTable|ProportionBar|Sparkline|Reveal|ChartExplorer|ChatReplay|TallyBoard|PlotChart|MomentCard|TryIt|DrawerTrap|ModelExplorer|StickyStep|Timeline|ChapterProgress|CastBoard|AgentInspector|ChronicleTimeline|EventFeed|IncidentCard|BakeoffBoard|RelationshipMap|MemoryBook)[^>]*>", out)
     if leftover:
         sys.exit(f"ERROR: unconverted JSX in mirror: {leftover}")
     if re.search(r"[—–]", out):
