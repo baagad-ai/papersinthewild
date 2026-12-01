@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   /* ── Color (Field Notebook) ── */
   --paper:        #F5EFE0;
   --paper-deep:   #EDE5D2;

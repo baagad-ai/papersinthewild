@@ -8,6 +8,9 @@ type PlotModule = typeof import("@observablehq/plot");
 
 type PlotDatum = Record<string, number | string | Date | null | undefined>;
 
+/** Series colours. `highlight` is excluded: about 1.5:1 on paper, below the 3:1 graphics minimum. */
+const SERIES_PALETTE = ["oxblood", "moss", "ink", "ink-mute"] as const;
+
 /**
  * PlotChart - Observable Plot wrapper for inline story charts.
  *
@@ -59,9 +62,9 @@ export function PlotChart({
 
   // Serializable snapshot: only these re-trigger the (lazy) Plot render.
   const specKey = JSON.stringify({ data, mark, x, y, color, series, xOrder, height });
-  const liveRef = useRef({ data, mark, x, y, color, series, xOrder, height, render });
+  const liveRef = useRef({ data, mark, x, y, color, series, xOrder, height, caption, render });
   useEffect(() => {
-    liveRef.current = { data, mark, x, y, color, series, xOrder, height, render };
+    liveRef.current = { data, mark, x, y, color, series, xOrder, height, caption, render };
   });
 
   useEffect(() => {
@@ -75,7 +78,7 @@ export function PlotChart({
         if (spec.render) {
           svg = spec.render(Plot);
         } else if (spec.data && spec.x && spec.y) {
-          const palette = ["oxblood", "moss", "ink", "highlight"];
+          const palette = SERIES_PALETTE;
           const groups: { key: string; rows: PlotDatum[]; stroke: string }[] =
             spec.series
               ? [
@@ -155,9 +158,15 @@ export function PlotChart({
         }
         if (!svg) return;
         svg.setAttribute("width", "100%");
+        svg.setAttribute("role", "img");
+        svg.setAttribute(
+          "aria-label",
+          spec.caption ??
+            (spec.x && spec.y ? `Chart of ${spec.y} by ${spec.x}` : "Chart")
+        );
         box.replaceChildren(svg);
         if (spec.series && spec.data) {
-          const palette = ["oxblood", "moss", "ink", "highlight"];
+          const palette = SERIES_PALETTE;
           const keys = [
             ...new Set(spec.data.map((d) => String(d[spec.series!] ?? ""))),
           ];
@@ -195,6 +204,27 @@ export function PlotChart({
         <figcaption className="mt-2 font-mono text-meta uppercase tracking-wider text-ink-mute">
           {caption}
         </figcaption>
+      )}
+      {data && x && y && (
+        <table className="sr-only">
+          <caption>{caption ?? "Chart data"}</caption>
+          <thead>
+            <tr>
+              {series && <th scope="col">{series}</th>}
+              <th scope="col">{x}</th>
+              <th scope="col">{y}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((d, i) => (
+              <tr key={i}>
+                {series && <td>{String(d[series] ?? "")}</td>}
+                <td>{String(d[x] ?? "")}</td>
+                <td>{String(d[y] ?? "")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </figure>
   );
