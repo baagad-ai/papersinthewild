@@ -1,0 +1,6 @@
+pre-commit:
+  commands:
+    gitleaks:
+      run: '"$USERPROFILE/.local/bin/gitleaks.exe" git --pre-commit --staged --redact --no-banner'
+    gate:
+      run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gate.ps1 -Fast
