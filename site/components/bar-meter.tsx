@@ -49,11 +49,11 @@ export function BarMeter({
           const pct = Math.max(3, Math.round((r.value / scaleMax) * 100));
           const isOx = r.tone === "ox";
           return (
-            <div key={i} className="flex items-center gap-4 py-2.5">
-              <div className="w-52 shrink-0 font-body text-[0.95rem] leading-snug text-ink-soft">
+            <div key={i} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 md:flex-nowrap">
+              <div className="w-full min-w-0 break-words font-body md:w-52 md:shrink-0 text-[0.95rem] leading-snug text-ink-soft">
                 {r.label}
               </div>
-              <div className="h-6 flex-1">
+              <div className="h-6 min-w-0 flex-1">
                 <div
                   className={cn("h-full", isOx ? "bg-oxblood" : "bg-[#3C342B]")}
                   style={{ width: `${pct}%` }}
@@ -63,7 +63,7 @@ export function BarMeter({
               </div>
               <div
                 className={cn(
-                  "w-[7.5rem] shrink-0 text-right font-mono text-[0.95rem]",
+                  "shrink-0 text-right md:w-[7.5rem] font-mono text-[0.95rem]",
                   isOx ? "font-semibold text-oxblood" : "text-ink-soft"
                 )}
               >

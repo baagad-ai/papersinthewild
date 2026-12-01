@@ -60,7 +60,7 @@ export function MomentCard({
         &ldquo;{quote}&rdquo;
       </blockquote>
       {(context || source) && (
-        <p className="border-t border-rule pt-2 font-body italic text-meta text-ink-mute">
+        <p className="border-t border-rule pt-2 font-body italic text-meta text-ink-mute [overflow-wrap:anywhere]">
           {context}
           {context && source && " "}
           {source && <span className="not-italic">{source}</span>}
