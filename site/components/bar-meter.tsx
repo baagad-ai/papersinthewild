@@ -41,8 +41,6 @@ export function BarMeter({
   className?: string;
 }) {
   const scaleMax = Math.max(max ?? 0, ...rows.map((r) => r.value), 1);
-  const labelW = 208;
-  const valueW = 120;
 
   return (
     <figure className={cn("my-10", className)}>

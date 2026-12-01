@@ -28,7 +28,7 @@ Run from the repo root unless noted. The app commands run in `site/`.
 - Preview built site: `npm run preview` (in `site/`)
 - README index: `node scripts/build-readme-index.mjs`
 - Typecheck: `npx tsc --noEmit` (in `site/`)
-- Lint: `npm run lint` exists, but there is no ESLint config yet and `next lint` would prompt interactively. The gate skips lint until a config is added.
+- Lint: `npm run lint` (in `site/`, ESLint via `site/.eslintrc.json`, Next.js core-web-vitals and TypeScript presets). Do not disable rules in config.
 - Test: no unit tests yet.
 - Gate, fast (while working): `powershell -File scripts/gate.ps1 -Fast` (or `sh scripts/gate.sh -Fast`)
 - Gate, full (before calling work done): `powershell -File scripts/gate.ps1`

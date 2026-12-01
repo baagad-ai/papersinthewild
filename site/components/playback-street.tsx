@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,11 +59,6 @@ export function PlaybackStreet({ data }: { data: Data }) {
   const [filter, setFilter] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const stallName = useMemo(
-    () => Object.fromEntries(data.stalls.map((s) => [s.name, s])),
-    [data.stalls]
-  );
 
   useEffect(() => {
     if (!playing) return;
