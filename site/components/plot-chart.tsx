@@ -206,7 +206,8 @@ export function PlotChart({
         </figcaption>
       )}
       {data && x && y && (
-        <table className="sr-only">
+        <div className="sr-only">
+        <table>
           <caption>{caption ?? "Chart data"}</caption>
           <thead>
             <tr>
@@ -225,6 +226,7 @@ export function PlotChart({
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </figure>
   );
