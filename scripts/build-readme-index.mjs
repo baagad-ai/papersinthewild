@@ -13,7 +13,7 @@ const PUB = path.dirname(SCRIPTS);
 const README = path.join(PUB, 'README.md');
 const reg = fs.readFileSync(path.join(PUB, 'site', 'content', 'episodes.ts'), 'utf8');
 
-const chunks = reg.split(/\n  \{\n/).slice(1);
+const chunks = reg.split(/\r?\n  \{\r?\n/).slice(1);
 const eps = chunks
   .map((c) => ({
     episode: Number(c.match(/episode:\s*(\d+)/)?.[1] ?? 0),
