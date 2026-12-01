@@ -1,0 +1,82 @@
+{
+  "policy": "Freeze to initial majority if r1_majority_changed=1.",
+  "metrics": {
+    "debates": 6925,
+    "frozen": 1517,
+    "collapsesPrevented": 149,
+    "correctionsLost": 635,
+    "baselineCorrect": 4021,
+    "frozenCorrect": 3535,
+    "equalWeightNet": -486,
+    "accuracyDelta": -0.07018050541516245,
+    "breakEvenCollapseToCorrectionWeight": 4.261744966442953
+  },
+  "perModel": {
+    "gemini/3-flash": {
+      "debates": 200,
+      "frozen": 7,
+      "collapsesPrevented": 1,
+      "correctionsLost": 2,
+      "baselineCorrect": 171,
+      "frozenCorrect": 170,
+      "equalWeightNet": -1,
+      "accuracyDelta": -0.005,
+      "breakEvenCollapseToCorrectionWeight": 2
+    },
+    "openai/gpt-5.4-mini": {
+      "debates": 200,
+      "frozen": 12,
+      "collapsesPrevented": 0,
+      "correctionsLost": 9,
+      "baselineCorrect": 152,
+      "frozenCorrect": 143,
+      "equalWeightNet": -9,
+      "accuracyDelta": -0.045,
+      "breakEvenCollapseToCorrectionWeight": null
+    },
+    "vllm/llama-3.1-8b": {
+      "debates": 2003,
+      "frozen": 308,
+      "collapsesPrevented": 43,
+      "correctionsLost": 71,
+      "baselineCorrect": 1028,
+      "frozenCorrect": 1000,
+      "equalWeightNet": -28,
+      "accuracyDelta": -0.013979031452820768,
+      "breakEvenCollapseToCorrectionWeight": 1.6511627906976745
+    },
+    "vllm/phi-4-mini": {
+      "debates": 2161,
+      "frozen": 445,
+      "collapsesPrevented": 67,
+      "correctionsLost": 118,
+      "baselineCorrect": 1156,
+      "frozenCorrect": 1105,
+      "equalWeightNet": -51,
+      "accuracyDelta": -0.023600185099490977,
+      "breakEvenCollapseToCorrectionWeight": 1.7611940298507462
+    },
+    "vllm/qwen3-4b": {
+      "debates": 2161,
+      "frozen": 656,
+      "collapsesPrevented": 35,
+      "correctionsLost": 374,
+      "baselineCorrect": 1390,
+      "frozenCorrect": 1051,
+      "equalWeightNet": -339,
+      "accuracyDelta": -0.15687181860249885,
+      "breakEvenCollapseToCorrectionWeight": 10.685714285714285
+    },
+    "vllm/qwen3-8b": {
+      "debates": 200,
+      "frozen": 89,
+      "collapsesPrevented": 3,
+      "correctionsLost": 61,
+      "baselineCorrect": 124,
+      "frozenCorrect": 66,
+      "equalWeightNet": -58,
+      "accuracyDelta": -0.29,
+      "breakEvenCollapseToCorrectionWeight": 20.333333333333332
+    }
+  }
+}

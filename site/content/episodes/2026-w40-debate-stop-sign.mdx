@@ -1,0 +1,85 @@
+<DropCap>I scored a stop-sign rule against <Num>6,925</Num> saved AI debate rows. Whenever the Round <Num>1</Num> majority changed, I substituted the initial majority's saved correctness for the recorded final correctness. The replay flags <Num>149</Num> rows that would gain correctness and <Num>635</Num> that would lose it.</DropCap>
+
+The net is ugly: <Num>486</Num> fewer correct outcomes. Recorded final accuracy was <Num>4,021</Num> of <Num>6,925</Num>, or <Num>58.06%</Num>. The counterfactual score is <Num>3,535</Num> of <Num>6,925</Num>, or <Num>51.05%</Num>. That is a fall of <Num>7.02</Num> percentage points.
+
+This is not a live stop sign and not a new model run. The released CSV records correctness flags, not answer text. I replayed an outcome rule: on rows whose saved `r1_majority_changed` flag is <Num>1</Num>, substitute saved `init_majority_correct` for saved `final_correct`. The rest keep their recorded final correctness.
+
+<InkRule />
+
+## The paper
+
+<Cite href="https://arxiv.org/abs/2609.35279">Measuring Collapse and Correction in Homogeneous-Panel LLM Debate</Cite> asks a useful question hidden by a single final-accuracy number: when debate changes a majority, did it break an initially correct one or rescue an initially wrong one?
+
+Its answer is that both movements matter. A rule that blocks every late change can prevent some collapses while also blocking corrections. The released DebateLedger features let us score that trade directly, with no API calls and no claim about how a live controller would behave.
+
+<PullQuote>
+A stop sign only helps if more debates are heading into the ditch than climbing out.
+</PullQuote>
+
+## The replay
+
+The trigger fires on <Num>1,517</Num> rows. Only <Num>784</Num> of those change measured correctness. The other <Num>733</Num> triggered rows land on the same correctness either way, so they make no difference to the score.
+
+<ReceiptTable
+  caption="All-row outcome ledger from build/runs/replay-summary.json. Accuracy delta is expressed in percentage points."
+  headers={["Ledger", "Recorded final", "Counterfactual replay", "Difference"]}
+  rows={[
+    ["Correct rows", "4,021 / 6,925", "3,535 / 6,925", "-486"],
+    ["Accuracy", "58.06%", "51.05%", "-7.02 pp"],
+    ["Rule triggered", "n/a", "1,517 / 6,925", "21.91%"],
+    ["Changed correctness", "n/a", "784 / 1,517", "149 gained; 635 lost"],
+    ["Unchanged correctness", "n/a", "733 / 1,517", "same score"],
+  ]}
+/>
+
+Under this counterfactual, <Num>149</Num> collapse rows would be scored correct because their saved initial majority was correct. It would score <Num>635</Num> correction rows wrong, replacing a correct recorded final label with a wrong initial-majority label. With equal value for either outcome, that is <Num>149</Num> minus <Num>635</Num>: <Num>-486</Num>.
+
+The policy would break even only if preventing one collapse were worth <Num>4.2617</Num> times losing one correction. That may be the right exchange in a particular safety setting. It is not the default score here.
+
+Of the source ledger's <Num>253</Num> rows labelled `collapsed=1`, the counterfactual assigns initial-majority correctness to <Num>149</Num>. That is a real slice of the problem, and also why the tempting headline, "save the collapses," is not enough.
+
+## Six ledgers, not a ranking
+
+The rows come from six model labels. Their sample sizes range from <Num>200</Num> to <Num>2,161</Num>, so these are descriptive splits, not a controlled ranking. `llama-3.1-8b` has <Num>2,003</Num> rows but <Num>1,990</Num> unique `question_id` values, another reason to keep the table descriptive.
+
+<ReceiptTable
+  caption="Per-model descriptive ledger from build/runs/replay-summary.json. Delta is replay accuracy minus recorded final accuracy."
+  headers={["Model", "Rows", "Triggered", "Prevented / lost", "Net", "Break-even ratio", "Delta"]}
+  rows={[
+    ["gemini/3-flash", "200", "7", "1 / 2", "-1", "2.00", "-0.50 pp"],
+    ["openai/gpt-5.4-mini", "200", "12", "0 / 9", "-9", "n/a", "-4.50 pp"],
+    ["vllm/llama-3.1-8b", "2,003", "308", "43 / 71", "-28", "1.65", "-1.40 pp"],
+    ["vllm/phi-4-mini", "2,161", "445", "67 / 118", "-51", "1.76", "-2.36 pp"],
+    ["vllm/qwen3-4b", "2,161", "656", "35 / 374", "-339", "10.69", "-15.69 pp"],
+    ["vllm/qwen3-8b", "200", "89", "3 / 61", "-58", "20.33", "-29.00 pp"],
+  ]}
+/>
+
+Every split loses equal-weight accuracy. The size of the loss varies, but a six-label ledger with uneven cohorts cannot tell us which model is intrinsically better at debate.
+
+<InkRule />
+
+## The paper's stop sign is a different road
+
+The paper reports the same fixed Round <Num>1</Num> majority-change rule on a separate <Num>1,255</Num>-trace cohort: <Num>56</Num> prevented, <Num>69</Num> lost, net <Num>-13</Num>, accuracy change <Num>-1.04</Num> percentage points, and break-even ratio <Num>1.23</Num>.
+
+Those figures are not a matched comparison to this replay. <Cite href="https://arxiv.org/html/2609.35279v1">Table 7 in the paper's HTML version</Cite> says the cohorts differ. The paper's ledger and this all-row released-feature replay point at the same question, but they count different roads.
+
+## Honest accounting
+
+This replay substitutes one saved correctness flag for another. It does not know the initial or final answer text, does not run agents, and does not establish what a real freeze would make any model say. It also does not prove that preserving a first majority causes a worse result. It only scores the counterfactual rule over the released labels.
+
+The source data is <Cite href="https://github.com/LiXin97/DebateLedger">DebateLedger</Cite>, specifically its public `per_debate_r1_features.csv`, credited by the project under CC BY <Num>4.0</Num>. The episode copy is unmodified; its provenance, commit, and Git blob are in <Cite href="https://github.com/baagad-ai/papersinthewild/blob/main/episodes/2026-W40-debate-stop-sign/paper.md">paper.md</Cite>.
+
+## Try it yourself
+
+```bash
+git clone https://github.com/baagad-ai/papersinthewild.git
+cd papersinthewild/episodes/2026-W40-debate-stop-sign
+node build/replay.mjs --selftest
+node build/replay.mjs
+```
+
+Read the <Cite href="https://arxiv.org/abs/2609.35279">paper</Cite>, then open `build/runs/replay-summary.json`. The rule is small enough to inspect: triggered rows substitute saved initial-majority correctness for saved final correctness. The ledger tells you exactly what that trade costs.
+
+The useful lesson is smaller than a new debate controller. When a debate changes its mind, first ask whether it is falling off a cliff or climbing out of a hole. A stop sign treats both motions the same. This ledger says that is expensive.

@@ -105,6 +105,22 @@ export const episodes: Episode[] = [
     teaser: "A diner where the menu is from a country that does not exist: the 550-billion-parameter chef invented his ingredients from memory, and the two tiny cooks with a recipe box solved the chained orders he could not. Five shifts, 2,038 calls, ₹0.",
   },
 
+  {
+    slug: "2026-w40-debate-stop-sign",
+    episode: 7,
+    title: "The debate stop sign lost 486 correct rows.",
+    subtitle:
+      "Counterfactual label replay, not a live intervention.",
+    hook:
+      "A label replay would prevent 149 collapses but lose 635 corrections, net -486.",
+    date: "2026-09-30",
+    paper: "Measuring Collapse and Correction in Homogeneous-Panel LLM Debate",
+    paperUrl: "https://arxiv.org/abs/2609.35279",
+    tags: ["ai-debate", "evaluation", "counterfactual", "open-data"],
+    readingTime: "6 min read",
+    teaser:
+      "I scored a first-round stop sign against 6,925 released correctness labels. It triggers on 1,517 rows, gains correctness on 149, and loses it on 635. Equal-weight accuracy falls 7.02 percentage points.",
+  },
 ];
 
 export function getEpisode(slug: string): Episode | undefined {

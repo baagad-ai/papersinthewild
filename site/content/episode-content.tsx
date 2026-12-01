@@ -5,6 +5,7 @@ import Episode3 from "./episodes/2026-w35-agent-skills-decay.mdx";
 import Episode4 from "./episodes/2026-w36-engine-as-referee.mdx";
 import Episode5 from "./episodes/2026-w37-market-street.mdx";
 import Episode6 from "./episodes/2026-w39-tiny-cook.mdx";
+import Episode7 from "./episodes/2026-w40-debate-stop-sign.mdx";
 
 /**
  * Episode content registry.
@@ -25,4 +26,5 @@ export const episodeContent: Record<string, ComponentType> = {
   "2026-w36-engine-as-referee": Episode4,
   "2026-w37-market-street": Episode5,
   "2026-w39-tiny-cook": Episode6,
+  "2026-w40-debate-stop-sign": Episode7,
 };
