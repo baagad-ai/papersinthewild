@@ -9,15 +9,15 @@ export default function Home() {
   const rest = episodes.slice(0, -1).reverse();
 
   return (
-    <div className="mx-auto px-6" style={{ maxWidth: "var(--page-width)" }}>
+    <div className="mx-auto px-[var(--container-pad)]" style={{ maxWidth: "var(--page-width)" }}>
       {/* Hero */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-32">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr] md:items-end">
           <div>
             <div className="mb-6 font-mono text-meta uppercase tracking-wider text-ink-mute">
               Weekly experiments on real AI papers
             </div>
-            <h1 className="font-display text-display text-ink">
+            <h1 className="break-words font-display text-display text-ink">
               Papers in the Wild
             </h1>
             <p className="mt-6 max-w-[28rem] font-body text-h3 italic text-ink-soft">
@@ -38,13 +38,13 @@ export default function Home() {
         </div>
         <Link
           href={`/episodes/${latest.slug}`}
-          className="group block border border-rule bg-paper-deep p-10 hover:border-l-[3px] hover:border-l-oxblood hover:bg-paper transition-colors duration-base"
+          className="group block border border-rule bg-paper-deep p-6 md:p-10 hover:border-l-[3px] hover:border-l-oxblood hover:bg-paper transition-colors duration-base"
         >
-          <div className="mb-4 flex items-center justify-between font-mono text-meta uppercase tracking-wider text-ink-mute">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-meta uppercase tracking-wider text-ink-mute">
             <span className="text-oxblood">EP. {String(latest.episode).padStart(2, "0")}</span>
             <span>{latest.date}</span>
           </div>
-          <h2 className="mb-4 max-w-[42rem] font-display text-h1 leading-tight text-ink group-hover:text-oxblood transition-colors duration-base">
+          <h2 className="break-words mb-4 max-w-[42rem] font-display text-h1 leading-tight text-ink group-hover:text-oxblood transition-colors duration-base">
             {latest.title}
           </h2>
           <p className="mb-6 max-w-[42rem] text-h3 text-ink-soft">

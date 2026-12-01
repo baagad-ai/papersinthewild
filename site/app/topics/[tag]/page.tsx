@@ -41,7 +41,7 @@ export default async function TopicPage({
   const sorted = [...matching].reverse();
 
   return (
-    <div className="mx-auto px-6 py-24" style={{ maxWidth: "var(--page-width)" }}>
+    <div className="mx-auto px-[var(--container-pad)] py-16 md:py-24" style={{ maxWidth: "var(--page-width)" }}>
       <div className="mb-6 font-mono text-meta uppercase tracking-wider text-ink-mute">
         Topic
       </div>

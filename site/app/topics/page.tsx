@@ -16,7 +16,7 @@ export default function TopicsPage() {
   const tags = [...new Set(episodes.flatMap((ep) => ep.tags))].sort();
 
   return (
-    <div className="mx-auto px-6 py-24" style={{ maxWidth: "var(--page-width)" }}>
+    <div className="mx-auto px-[var(--container-pad)] py-16 md:py-24" style={{ maxWidth: "var(--page-width)" }}>
       <div className="mb-6 font-mono text-meta uppercase tracking-wider text-ink-mute">
         Browse by topic
       </div>
