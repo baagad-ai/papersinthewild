@@ -51,7 +51,7 @@ if (-not $Fast) {
   if (-not (Test-Path $lychee)) { $cmd = Get-Command lychee -ErrorAction SilentlyContinue; if ($cmd) { $lychee = $cmd.Source } }
   if ((Test-Path out) -and (Test-Path $lychee)) {
     # Offline: checks internal links and assets in the built output only. basePath is stripped via --remap.
-    Invoke-Step 'links (lychee)' { & $lychee --offline --no-progress --root-dir (Resolve-Path out).Path --remap '^/papersinthewild/ /' 'out/**/*.html' }
+    Invoke-Step 'links (lychee)' { & $lychee --offline --no-progress --root-dir (Resolve-Path out).Path --fallback-extensions html --remap '/out/papersinthewild(/|$) /out/' 'out/**/*.html' }
   } else { Skip-Step 'links (lychee)' 'no out/ or lychee missing' }
 
   # Playwright is never downloaded. check-layout exits 2 when it cannot find it.
