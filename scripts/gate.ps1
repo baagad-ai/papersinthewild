@@ -54,11 +54,10 @@ if (-not $Fast) {
     Invoke-Step 'links (lychee)' { & $lychee --offline --no-progress --root-dir (Resolve-Path out).Path --fallback-extensions html --remap '/out/papersinthewild(/|$) /out/' 'out/**/*.html' }
   } else { Skip-Step 'links (lychee)' 'no out/ or lychee missing' }
 
-  # Playwright is never downloaded. check-layout exits 2 when it cannot find it.
+  # Playwright is a devDependency installed by npm ci; a missing install fails.
   Write-Host '== layout (390/1440)'
   node scripts/check-layout.mjs
-  if ($LASTEXITCODE -eq 2) { Skip-Step 'layout (390/1440)' 'playwright not found' }
-  else { $results.Add([pscustomobject]@{ Step = 'layout (390/1440)'; Status = $(if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' }) }) }
+  $results.Add([pscustomobject]@{ Step = 'layout (390/1440)'; Status = $(if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' }) })
 }
 
 Write-Host ''

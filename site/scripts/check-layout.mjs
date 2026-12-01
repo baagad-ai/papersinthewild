@@ -8,14 +8,12 @@
 //   - the W35 chart exposes svg[role=img][aria-label] and an sr-only data table
 // Saves 36 full-page PNGs to site/.tmp/screenshots.
 //
-// Playwright is resolved from site/node_modules or the global npm root, and
-// never downloaded. PLAYWRIGHT_MODULE_DIR may point at an existing install.
-// Exit codes: 0 pass, 1 failure, 2 playwright not found (not run).
+// Playwright is a devDependency (npm ci). Exit codes: 0 pass, 1 failure
+// (including playwright missing).
 //
 // Usage: npm run build && npm run check:layout
 
-import { spawn, execSync } from "node:child_process";
-import { createRequire } from "node:module";
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,34 +41,12 @@ const VIEWPORTS = [
 ];
 const SCHEMES = ["light", "dark"];
 
-async function loadPlaywright() {
-  try {
-    return await import("playwright");
-  } catch {
-    // fall through to the global npm root
-  }
-  const roots = [];
-  try {
-    roots.push(execSync("npm root -g", { encoding: "utf8" }).trim());
-  } catch {
-    // npm not on PATH
-  }
-  if (process.env.PLAYWRIGHT_MODULE_DIR) roots.push(process.env.PLAYWRIGHT_MODULE_DIR);
-  for (const root of roots) {
-    try {
-      const req = createRequire(path.join(root, "noop.js"));
-      return req("playwright");
-    } catch {
-      // try the next root
-    }
-  }
-  return null;
-}
-
-const pw = await loadPlaywright();
-if (!pw) {
-  console.log("check-layout: playwright not found (not run)");
-  process.exit(2);
+let pw;
+try {
+  pw = await import("playwright");
+} catch {
+  console.error("check-layout: playwright is not installed; run `npm ci` in site/");
+  process.exit(1);
 }
 const chromium = pw.chromium ?? pw.default?.chromium;
 
